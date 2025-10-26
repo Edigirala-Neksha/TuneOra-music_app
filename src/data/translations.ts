@@ -25,6 +25,24 @@ export interface Dictionary {
   allSongs: string;
   search: string;
   myPlaylist: string;
+  // New playlist translations
+  playlists: string;
+  createPlaylist: string;
+  createNewPlaylist: string;
+  createFirstPlaylist: string;
+  enterPlaylistName: string;
+  songs: string;
+  loading: string;
+  addSongs: string;
+  noSongsFound: string;
+  cancel: string;
+  create: string;
+  addedTo: string;
+  removedFrom: string;
+  deleted: string;
+  selectPlaylistFirst: string;
+  alreadyInPlaylist: string;
+  created: string;
 }
 
 export const DICTIONARY: Record<Language, Dictionary> = {
@@ -53,6 +71,24 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'All Songs',
     search: 'Search',
     myPlaylist: 'My Playlist',
+    // New playlist translations
+    playlists: 'Playlists',
+    createPlaylist: 'Create Playlist',
+    createNewPlaylist: 'Create New Playlist',
+    createFirstPlaylist: 'Create your first playlist',
+    enterPlaylistName: 'Enter playlist name',
+    songs: 'songs',
+    loading: 'Loading...',
+    addSongs: 'Add Songs',
+    noSongsFound: 'No songs found',
+    cancel: 'Cancel',
+    create: 'Create',
+    addedTo: 'Added to',
+    removedFrom: 'Song removed from playlist',
+    deleted: 'deleted',
+    selectPlaylistFirst: 'Please select a playlist first',
+    alreadyInPlaylist: 'Song already in playlist',
+    created: 'created',
   },
   te: {
     dashboard: 'డాష్‌బోర్డ్',
@@ -79,6 +115,24 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'అన్ని పాటలు',
     search: 'వెతకండి',
     myPlaylist: 'నా ప్లేజాబితా',
+    // New playlist translations
+    playlists: 'ప్లేలిస్టులు',
+    createPlaylist: 'ప్లేలిస్ట్‌ను సృష్టించండి',
+    createNewPlaylist: 'కొత్త ప్లేలిస్ట్‌ను సృష్టించండి',
+    createFirstPlaylist: 'మీ మొదటి ప్లేలిస్ట్‌ను సృష్టించండి',
+    enterPlaylistName: 'ప్లేలిస్ట్ పేరును నమోదు చేయండి',
+    songs: 'పాటలు',
+    loading: 'లోడ్ అవుతోంది...',
+    addSongs: 'పాటలను జోడించండి',
+    noSongsFound: 'పాటలు కనుగొనబడలేదు',
+    cancel: 'రద్దు చేయండి',
+    create: 'సృష్టించండి',
+    addedTo: 'జోడించబడింది',
+    removedFrom: 'ప్లేలిస్ట్ నుండి పాట తీసివేయబడింది',
+    deleted: 'తొలగించబడింది',
+    selectPlaylistFirst: 'దయచేసి ముందుగా ప్లేలిస్ట్‌ని ఎంచుకోండి',
+    alreadyInPlaylist: 'పాట ఇప్పటికే ప్లేలిస్ట్‌లో ఉంది',
+    created: 'సృష్టించబడింది',
   },
   hi: {
     dashboard: 'डैशबोर्ड',
@@ -105,6 +159,24 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'सभी गाने',
     search: 'खोजें',
     myPlaylist: 'मेरी प्लेलिस्ट',
+    // New playlist translations
+    playlists: 'प्लेलिस्ट',
+    createPlaylist: 'प्लेलिस्ट बनाएं',
+    createNewPlaylist: 'नई प्लेलिस्ट बनाएं',
+    createFirstPlaylist: 'अपनी पहली प्लेलिस्ट बनाएं',
+    enterPlaylistName: 'प्लेलिस्ट का नाम दर्ज करें',
+    songs: 'गाने',
+    loading: 'लोड हो रहा है...',
+    addSongs: 'गाने जोड़ें',
+    noSongsFound: 'कोई गाना नहीं मिला',
+    cancel: 'रद्द करें',
+    create: 'बनाएं',
+    addedTo: 'में जोड़ा गया',
+    removedFrom: 'प्लेलिस्ट से गाना हटाया गया',
+    deleted: 'हटा दिया गया',
+    selectPlaylistFirst: 'कृपया पहले प्लेलिस्ट चुनें',
+    alreadyInPlaylist: 'गाना पहले से ही प्लेलिस्ट में है',
+    created: 'बना दिया गया',
   },
   ta: {
     dashboard: 'டாஷ்போர்டு',
@@ -131,6 +203,24 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'அனைத்து பாடல்கள்',
     search: 'தேடு',
     myPlaylist: 'என் பிளேலிஸ்ட்',
+    // New playlist translations (using English as fallback)
+    playlists: 'Playlists',
+    createPlaylist: 'Create Playlist',
+    createNewPlaylist: 'Create New Playlist',
+    createFirstPlaylist: 'Create your first playlist',
+    enterPlaylistName: 'Enter playlist name',
+    songs: 'songs',
+    loading: 'Loading...',
+    addSongs: 'Add Songs',
+    noSongsFound: 'No songs found',
+    cancel: 'Cancel',
+    create: 'Create',
+    addedTo: 'Added to',
+    removedFrom: 'Song removed from playlist',
+    deleted: 'deleted',
+    selectPlaylistFirst: 'Please select a playlist first',
+    alreadyInPlaylist: 'Song already in playlist',
+    created: 'created',
   },
   kn: {
     dashboard: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
@@ -157,6 +247,24 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'ಎಲ್ಲಾ ಹಾಡುಗಳು',
     search: 'ಹುಡುಕಿ',
     myPlaylist: 'ನನ್ನ ಪ್ಲೇಲಿಸ್ಟ್',
+    // New playlist translations (using English as fallback)
+    playlists: 'Playlists',
+    createPlaylist: 'Create Playlist',
+    createNewPlaylist: 'Create New Playlist',
+    createFirstPlaylist: 'Create your first playlist',
+    enterPlaylistName: 'Enter playlist name',
+    songs: 'songs',
+    loading: 'Loading...',
+    addSongs: 'Add Songs',
+    noSongsFound: 'No songs found',
+    cancel: 'Cancel',
+    create: 'Create',
+    addedTo: 'Added to',
+    removedFrom: 'Song removed from playlist',
+    deleted: 'deleted',
+    selectPlaylistFirst: 'Please select a playlist first',
+    alreadyInPlaylist: 'Song already in playlist',
+    created: 'created',
   },
   fr: {
     dashboard: 'Tableau de bord',
@@ -183,6 +291,24 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'Toutes les Chansons',
     search: 'Rechercher',
     myPlaylist: 'Ma Playlist',
+    // New playlist translations (using English as fallback)
+    playlists: 'Playlists',
+    createPlaylist: 'Create Playlist',
+    createNewPlaylist: 'Create New Playlist',
+    createFirstPlaylist: 'Create your first playlist',
+    enterPlaylistName: 'Enter playlist name',
+    songs: 'songs',
+    loading: 'Loading...',
+    addSongs: 'Add Songs',
+    noSongsFound: 'No songs found',
+    cancel: 'Cancel',
+    create: 'Create',
+    addedTo: 'Added to',
+    removedFrom: 'Song removed from playlist',
+    deleted: 'deleted',
+    selectPlaylistFirst: 'Please select a playlist first',
+    alreadyInPlaylist: 'Song already in playlist',
+    created: 'created',
   },
   es: {
     dashboard: 'Panel de Control',
@@ -209,6 +335,24 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'Todas las Canciones',
     search: 'Buscar',
     myPlaylist: 'Mi Lista',
+    // New playlist translations (using English as fallback)
+    playlists: 'Playlists',
+    createPlaylist: 'Create Playlist',
+    createNewPlaylist: 'Create New Playlist',
+    createFirstPlaylist: 'Create your first playlist',
+    enterPlaylistName: 'Enter playlist name',
+    songs: 'songs',
+    loading: 'Loading...',
+    addSongs: 'Add Songs',
+    noSongsFound: 'No songs found',
+    cancel: 'Cancel',
+    create: 'Create',
+    addedTo: 'Added to',
+    removedFrom: 'Song removed from playlist',
+    deleted: 'deleted',
+    selectPlaylistFirst: 'Please select a playlist first',
+    alreadyInPlaylist: 'Song already in playlist',
+    created: 'created',
   },
   de: {
     dashboard: 'Dashboard',
@@ -235,5 +379,23 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     allSongs: 'Alle Lieder',
     search: 'Suchen',
     myPlaylist: 'Meine Playlist',
+    // New playlist translations (using English as fallback)
+    playlists: 'Playlists',
+    createPlaylist: 'Create Playlist',
+    createNewPlaylist: 'Create New Playlist',
+    createFirstPlaylist: 'Create your first playlist',
+    enterPlaylistName: 'Enter playlist name',
+    songs: 'songs',
+    loading: 'Loading...',
+    addSongs: 'Add Songs',
+    noSongsFound: 'No songs found',
+    cancel: 'Cancel',
+    create: 'Create',
+    addedTo: 'Added to',
+    removedFrom: 'Song removed from playlist',
+    deleted: 'deleted',
+    selectPlaylistFirst: 'Please select a playlist first',
+    alreadyInPlaylist: 'Song already in playlist',
+    created: 'created',
   },
 };

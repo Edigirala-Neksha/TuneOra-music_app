@@ -2,8 +2,8 @@ import React from 'react';
 import './LandingPage.css';
 import Visualizer from '../Visualizer/Visualizer';
 
-// --- IMPORTANT CHANGE HERE ---
-// Update the video path to use your new video file name
+
+// video path - video file name
 const CONCERT_VIDEO_PATH = '/videos/background.mp4'; 
 // -----------------------------
 
@@ -33,9 +33,9 @@ const LandingPage: React.FC<LandingPageProps> = ({
         <h1 className="logo-title">TuneOra</h1>
         
         <p className="welcome-message">
-          Welcome to the ultimate music experience.
+          “A melody for every language, a vibe for every soul.”
           <br />
-          Discover, stream, and share your favorite tracks.
+          Welcome to TuneOra — where tunes connect hearts
         </p>
 
         {/* Primary Call to Action */}
@@ -45,23 +45,6 @@ const LandingPage: React.FC<LandingPageProps> = ({
         >
           Get Started
         </button>
-
-        {/* Secondary Actions / Navigation */}
-        {/* <div className="secondary-actions">
-          <button 
-            className="btn secondary-btn" 
-            onClick={onLoginClick}
-          >
-            Login
-          </button>
-          <span className="separator">|</span>
-          <button 
-            className="btn secondary-btn" 
-            onClick={onSignUpClick}
-          >
-            New User Sign Up
-          </button>
-        </div> */}
       </div>
     </div>
   );

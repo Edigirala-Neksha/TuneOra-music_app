@@ -563,13 +563,13 @@ export const MusicPlayer = () => {
                   ) : (
                     <Music2 className={`h-3 w-3 ${showLyrics ? 'text-[#FFE4C4]' : 'text-muted-foreground group-hover:text-foreground'}`} />
                   )}
-                  <span 
+                  <span
                     className={`text-xs font-semibold ${showLyrics ? 'text-[#FFE4C4]' : 'text-muted-foreground group-hover:text-foreground'}`}
-                    style={showLyrics ? { 
-                      textShadow: '0 0 6px rgba(255, 228, 196, 0.5), 0 0 12px rgba(255, 228, 196, 0.25)' 
+                    style={showLyrics ? {
+                      textShadow: '0 0 6px rgba(255, 228, 196, 0.5), 0 0 12px rgba(255, 228, 196, 0.25)'
                     } : {}}
                   >
-                    {isLoadingLyrics ? 'Loading...' : showLyrics ? 'Lyrics' : 'Show Lyrics'}
+                    {isLoadingLyrics ? 'Loading...' : showLyrics ? 'Lyrics' : 'Tune-Translator'}
                   </span>
                 </div>
               </button>

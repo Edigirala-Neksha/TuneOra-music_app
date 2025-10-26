@@ -1,73 +1,95 @@
-# Welcome to your Lovable project
+# TuneOra 🎵
 
-## Project info
+A multilingual glassmorphic music web application built with **React + Vite + Firebase**. TuneOra allows users to explore, listen, and experience music with rich visuals and multilingual support.
 
-**URL**: https://lovable.dev/projects/f336e66e-127d-46a6-886a-a5d242f8fbbc
+---
 
-## How can I edit this code?
+## Getting Started
 
-There are several ways of editing your application.
+Follow the steps below to set up and run the project locally.
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/f336e66e-127d-46a6-886a-a5d242f8fbbc) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
+### Step 1: Clone the repository
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+
+
+### Step 2: Navigate to the project directory
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
+
+### Step 3: Install dependencies
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+
+
+## ⚙️ Environment Configuration
+
+Create a file named **.env.local** in the root directory and add the following environment variables:
+
+.env.local sample structure:
+
+VITE_FIREBASE_API_KEY=AIzaSyA-gX6o-Po3CjCF8jQytJcerI7wb8FMzzzs
+VITE_FIREBASE_AUTH_DOMAIN=tuneora111.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=tuneora111
+VITE_FIREBASE_STORAGE_BUCKET=tuneora111.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=4304926719
+VITE_FIREBASE_APP_ID=1:4304926709:cb4ee06b98f7db8f832bc
+VITE_STORE_PASSWORD_HASH=true
+
+
+> 🔐 **Note:** These values are specific to your Firebase project. You can find them in your Firebase Console under 
+**Project Settings → General → Your apps → Config**.
+
+
+
+## 🔧 Firebase Setup
+
+Before running the app, make sure you have Firebase configured:  
+1. Go to [Firebase Console](https://console.firebase.google.com/).  
+2. Create a new project (if not already created).  
+3. Register a web app and copy the configuration keys into your `.env.local` file.  
+4. Enable the following Firebase services:
+   - Authentication (Email/Password, Google, etc.)
+   - Firestore Database
+   - Cloud Storage (optional, for images or audio files)
+
+Install Firebase SDK locally:
+npm install firebase
+
+
+
+## 🧩 Running the Project
+
+Start the local development server:
 npm run dev
-```
 
-**Edit a file directly in GitHub**
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Open your browser and navigate to:
+http://localhost:5173/
 
-**Use GitHub Codespaces**
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
 
-## What technologies are used for this project?
+## 📁 Project Structure
 
-This project is built with:
+tuneora/
+├── public/
+├── src/
+│ ├── components/
+│ ├── contexts/
+│ ├── pages/
+│ ├── services/
+│ ├── styles/
+│ ├── App.tsx
+│ └── main.tsx
+├── .env.local
+├── package.json
+├── vite.config.js
+└── README.md
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
 
-## How can I deploy this project?
+## 🌐 Tech Stack
 
-Simply open [Lovable](https://lovable.dev/projects/f336e66e-127d-46a6-886a-a5d242f8fbbc) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- **Frontend:** React + TypeScript + Vite  
+- **Backend:** Firebase (Auth, Firestore, Storage)  
+- **UI:** Glassmorphic Design, Responsive Layout  
+- **Hosting:** Firebase Hosting  

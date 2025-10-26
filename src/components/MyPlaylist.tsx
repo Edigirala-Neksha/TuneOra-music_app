@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react';
 import { Play, Pause, Music2, Search as SearchIcon, Plus, X, Trash2, ListMusic } from 'lucide-react';
 import { usePlayer } from '@/contexts/PlayerContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
+import { createPlaylist, deletePlaylist as deleteFirestorePlaylist, updatePlaylist, getUserPlaylists } from '@/firebase/playlists';
+import { createSong as createSongDoc, getAllSongs, getSong } from '@/firebase/songs';
 
 interface Song {
   id: number;
@@ -17,7 +20,7 @@ interface Song {
 interface Playlist {
   id: string;
   name: string;
-  songs: Song[];
+  songs: Array<Song | string>;
   createdAt: number;
 }
 
@@ -29,6 +32,12 @@ export const MyPlaylist = () => {
   const [allSongs, setAllSongs] = useState<Song[]>([]);
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
   const [selectedPlaylist, setSelectedPlaylist] = useState<Playlist | null>(null);
+  // Firestore-backed songs (fetched from songs collection)
+  const [firestoreSongs, setFirestoreSongs] = useState<any[]>([]);
+  // Map from song src -> firestore id for quick lookup
+  const [songSrcToId, setSongSrcToId] = useState<Record<string, string>>({});
+  // When selected playlist stores song IDs, use this to render full song objects
+  const [selectedPlaylistSongs, setSelectedPlaylistSongs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [hoveredSong, setHoveredSong] = useState<number | null>(null);
   
@@ -77,20 +86,137 @@ export const MyPlaylist = () => {
     loadSongs();
   }, []);
 
-  // Load playlists from localStorage
-  useEffect(() => {
-    const savedPlaylists = localStorage.getItem('tuneora_playlists');
-    if (savedPlaylists) {
-      setPlaylists(JSON.parse(savedPlaylists));
-    }
-  }, []);
+  const { user } = useAuth();
 
-  // Save playlists to localStorage
+  // Load playlists from Firestore
   useEffect(() => {
-    if (playlists.length > 0 || playlists.length === 0) {
-      localStorage.setItem('tuneora_playlists', JSON.stringify(playlists));
-    }
-  }, [playlists]);
+    const loadPlaylists = async () => {
+      if (!user?.uid) return;
+      try {
+        const userPlaylists = await getUserPlaylists(user.uid);
+        // ensure we have a fresh map of firestore songs for migration
+        const fsSongs = await getAllSongs();
+  setFirestoreSongs(fsSongs as any[]);
+  const map: Record<string, string> = {};
+  for (const s of fsSongs) if (s?.src && s?.id) map[s.src] = s.id;
+        setSongSrcToId(map);
+
+        // Migrate playlists: if songs are embedded objects, replace with song ids
+        const migrated = await Promise.all(userPlaylists.map(async (p: any) => {
+          if (!p.songs || p.songs.length === 0) return p;
+          const first = p.songs[0];
+          // legacy object format (has numeric id or src)
+          if (typeof first === 'object') {
+            const newSongIds: string[] = [];
+            for (const s of p.songs) {
+              // try to find by src
+              const src = s.src;
+              let sid = map[src];
+              if (!sid) {
+                // create a song doc for this local song
+                const payload = {
+                  title: s.title || (s.src || '').replace('.mp3','').replace(/_/g,' '),
+                  artist: s.artist || 'Unknown Artist',
+                  albumArt: s.albumArt || '',
+                  duration: s.duration || 0,
+                  src: s.src || '',
+                  lyrics: ''
+                };
+                try {
+                  sid = await createSongDoc(payload);
+                  // update local map
+                  map[payload.src] = sid;
+                } catch (err) {
+                  console.warn('Failed to create song during migration', err);
+                }
+              }
+              if (sid) newSongIds.push(sid);
+            }
+            // persist migrated playlist
+            try {
+              await updatePlaylist(p.id, { songs: newSongIds });
+              return { ...p, songs: newSongIds };
+            } catch (err) {
+              console.warn('Failed to persist migrated playlist', p.id, err);
+              return { ...p, songs: newSongIds };
+            }
+          }
+          // already migrated (assume array of ids)
+          return p;
+        }));
+
+        setPlaylists(migrated);
+      } catch (error) {
+        console.error('Error loading playlists:', error);
+        toast.error('Failed to load playlists');
+      }
+    };
+
+    loadPlaylists();
+  }, [user?.uid]);
+
+  // When selectedPlaylist changes, if it contains song IDs fetch their metadata
+  useEffect(() => {
+    const loadPlaylistSongs = async () => {
+      if (!selectedPlaylist) {
+        setSelectedPlaylistSongs([]);
+        return;
+      }
+      if (!selectedPlaylist.songs || selectedPlaylist.songs.length === 0) {
+        setSelectedPlaylistSongs([]);
+        return;
+      }
+      // if songs are objects (legacy), use them directly
+      if (typeof selectedPlaylist.songs[0] === 'object') {
+        setSelectedPlaylistSongs(selectedPlaylist.songs);
+        return;
+      }
+      // assume array of song ids (strings)
+      try {
+  const songIds = selectedPlaylist.songs as unknown as string[];
+  const objs = await Promise.all(songIds.map((id: string) => getSong(id)));
+        const filtered = objs.filter(Boolean);
+        setSelectedPlaylistSongs(filtered as any[]);
+      } catch (err) {
+        console.warn('Failed to load playlist song metadata', err);
+        setSelectedPlaylistSongs([]);
+      }
+    };
+    loadPlaylistSongs();
+  }, [selectedPlaylist]);
+
+  // Seed songs collection on first user login if empty
+  useEffect(() => {
+    const seedSongsIfNeeded = async () => {
+      if (!user?.uid) return;
+      try {
+        const existing = await getAllSongs();
+        if (existing.length > 0) return; // already seeded
+
+        const resp = await fetch('/songs/manifest.json');
+        const fileList = await resp.json();
+        for (const filename of fileList) {
+          const audioPath = `/songs/${filename}`;
+          const metadata = await extractAudioMetadata(audioPath, filename);
+          const songPayload = {
+            title: filename.replace('.mp3', '').replace(/_/g, ' '),
+            artist: metadata.artist || 'Unknown Artist',
+            albumArt: metadata.albumArt || '',
+            duration: metadata.duration || 0,
+            src: audioPath,
+            lyrics: ''
+          };
+          await createSongDoc(songPayload);
+        }
+        // Optionally show a quiet success toast
+        console.info('Songs seeded');
+      } catch (err) {
+        console.warn('Seeding songs failed', err);
+      }
+    };
+
+    seedSongsIfNeeded();
+  }, [user?.uid]);
 
   // Filter songs based on search
   useEffect(() => {
@@ -142,68 +268,146 @@ export const MyPlaylist = () => {
     });
   };
 
-  const createPlaylist = () => {
+  const handleCreatePlaylist = async () => {
     if (!newPlaylistName.trim()) {
       toast.error(t.enterPlaylistName || 'Please enter a playlist name');
       return;
     }
-
-    const newPlaylist: Playlist = {
-      id: Date.now().toString(),
-      name: newPlaylistName.trim(),
-      songs: [],
-      createdAt: Date.now()
-    };
-
-    setPlaylists([...playlists, newPlaylist]);
-    setSelectedPlaylist(newPlaylist);
-    setNewPlaylistName('');
-    setShowCreateModal(false);
-    toast.success(`${t.createPlaylist || 'Playlist'} "${newPlaylist.name}" ${t.created || 'created'}!`);
-  };
-
-  const deletePlaylist = (playlistId: string) => {
-    const playlist = playlists.find(p => p.id === playlistId);
-    setPlaylists(playlists.filter(p => p.id !== playlistId));
-    if (selectedPlaylist?.id === playlistId) {
-      setSelectedPlaylist(null);
+    if (!user?.uid) {
+      toast.error('Please log in to create playlists');
+      return;
     }
-    toast.success(`${t.createPlaylist || 'Playlist'} "${playlist?.name}" ${t.deleted || 'deleted'}`);
+
+    try {
+      const newPlaylist = {
+        name: newPlaylistName.trim(),
+        songs: [],
+        createdAt: Date.now(),
+        userId: user.uid
+      };
+
+      const playlistId = await createPlaylist(newPlaylist);
+      const createdPlaylist = { ...newPlaylist, id: playlistId };
+      
+      setPlaylists([...playlists, createdPlaylist]);
+      setSelectedPlaylist(createdPlaylist);
+      setNewPlaylistName('');
+      setShowCreateModal(false);
+      toast.success(`${t.createPlaylist || 'Playlist'} "${newPlaylist.name}" ${t.created || 'created'}!`);
+    } catch (error) {
+      console.error('Error creating playlist:', error);
+      toast.error('Failed to create playlist');
+    }
   };
 
-  const addSongToPlaylist = (song: Song) => {
+  const handleDeletePlaylist = async (playlistId: string) => {
+    const playlist = playlists.find(p => p.id === playlistId);
+    try {
+      await deleteFirestorePlaylist(playlistId, user?.uid);
+      setPlaylists(playlists.filter(p => p.id !== playlistId));
+      if (selectedPlaylist?.id === playlistId) {
+        setSelectedPlaylist(null);
+      }
+      toast.success(`${t.createPlaylist || 'Playlist'} "${playlist?.name}" ${t.deleted || 'deleted'}`);
+    } catch (error) {
+      console.error('Error deleting playlist:', error);
+      toast.error('Failed to delete playlist');
+    }
+  };
+
+  const handleAddSongToPlaylist = async (song: Song) => {
     if (!selectedPlaylist) {
       toast.error(t.selectPlaylistFirst || 'Please select a playlist first');
       return;
     }
 
-    const songExists = selectedPlaylist.songs.some(s => s.id === song.id);
-    if (songExists) {
-      toast.error(t.alreadyInPlaylist || 'Song already in playlist');
-      return;
+    try {
+      // Build current songId array for this playlist (migrate on the fly if needed)
+      let currentIds: string[] = [];
+      if (!selectedPlaylist.songs || selectedPlaylist.songs.length === 0) {
+        currentIds = [];
+      } else if (typeof selectedPlaylist.songs[0] === 'string') {
+        currentIds = selectedPlaylist.songs as unknown as string[];
+      } else {
+        // legacy objects -> map to ids
+        for (const s of selectedPlaylist.songs as any[]) {
+          const src = s.src;
+          let sid = songSrcToId[src];
+          if (!sid) {
+            try {
+              sid = await createSongDoc({
+                title: s.title || (s.src || '').replace('.mp3', '').replace(/_/g, ' '),
+                artist: s.artist || 'Unknown Artist',
+                albumArt: s.albumArt || '',
+                duration: s.duration || 0,
+                src: s.src || '',
+                lyrics: ''
+              });
+              setSongSrcToId(prev => ({ ...prev, [s.src]: sid }));
+            } catch (err) {
+              console.warn('Failed to create song during add', err);
+            }
+          }
+          if (sid) currentIds.push(sid);
+        }
+      }
+
+      // find or create firestore id for the song being added
+      let newId = songSrcToId[song.src];
+      if (!newId) {
+        newId = await createSongDoc({
+          title: song.title,
+          artist: song.artist,
+          albumArt: song.albumArt || '',
+          duration: song.duration || 0,
+          src: song.src,
+          lyrics: ''
+        });
+        setSongSrcToId(prev => ({ ...prev, [song.src]: newId }));
+      }
+
+      if (currentIds.includes(newId)) {
+        toast.error(t.alreadyInPlaylist || 'Song already in playlist');
+        return;
+      }
+
+      const updatedIds = [...currentIds, newId];
+      await updatePlaylist(selectedPlaylist.id, { songs: updatedIds });
+
+      // update local state copies
+      setPlaylists(playlists.map(p => p.id === selectedPlaylist.id ? { ...p, songs: updatedIds } : p));
+      setSelectedPlaylist({ ...selectedPlaylist, songs: updatedIds } as any);
+      // fetch the new song object and append to selectedPlaylistSongs
+      const newSongObj = await getSong(newId);
+      setSelectedPlaylistSongs(prev => [...prev, newSongObj]);
+
+      toast.success(`${t.addedTo || 'Added'} "${song.title}" ${selectedPlaylist.name}`);
+    } catch (error) {
+      console.error('Error adding song to playlist:', error);
+      toast.error('Failed to add song to playlist');
     }
-
-    const updatedPlaylist = {
-      ...selectedPlaylist,
-      songs: [...selectedPlaylist.songs, song]
-    };
-
-    setPlaylists(playlists.map(p => p.id === selectedPlaylist.id ? updatedPlaylist : p));
-    setSelectedPlaylist(updatedPlaylist);
-    toast.success(`${t.addedTo || 'Added'} "${song.title}" ${selectedPlaylist.name}`);
   };
 
-  const removeSongFromPlaylist = (songId: number) => {
+  const handleRemoveSongFromPlaylist = async (songId: string) => {
     if (!selectedPlaylist) return;
 
-    const updatedPlaylist = {
-      ...selectedPlaylist,
-      songs: selectedPlaylist.songs.filter(s => s.id !== songId)
-    };
+    try {
+      // current song ids
+      const currentIds = typeof selectedPlaylist.songs[0] === 'string'
+        ? (selectedPlaylist.songs as unknown as string[])
+        : [];
 
-    setPlaylists(playlists.map(p => p.id === selectedPlaylist.id ? updatedPlaylist : p));
-    setSelectedPlaylist(updatedPlaylist);
-    toast.success(t.removedFrom || 'Song removed from playlist');
+      const updatedIds = currentIds.filter(id => id !== songId);
+
+      await updatePlaylist(selectedPlaylist.id, { songs: updatedIds });
+      setPlaylists(playlists.map(p => p.id === selectedPlaylist.id ? { ...p, songs: updatedIds } : p));
+      setSelectedPlaylist({ ...selectedPlaylist, songs: updatedIds } as any);
+      setSelectedPlaylistSongs(prev => prev.filter(s => s?.id !== songId));
+      toast.success(t.removedFrom || 'Song removed from playlist');
+    } catch (error) {
+      console.error('Error removing song from playlist:', error);
+      toast.error('Failed to remove song from playlist');
+    }
   };
 
   const handleCardClick = (song: Song) => {
@@ -212,6 +416,16 @@ export const MyPlaylist = () => {
     } else {
       playSong(song);
     }
+  };
+
+  const handleCardClickForPlaylistSong = (songObj: any) => {
+    // songObj comes from Firestore (has string id and src). Find local song by src to play.
+    const local = allSongs.find(s => s.src === songObj.src);
+    if (!local) {
+      toast.error('Song not available locally');
+      return;
+    }
+    handleCardClick(local);
   };
 
   const formatDuration = (seconds: number): string => {
@@ -347,7 +561,7 @@ export const MyPlaylist = () => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          deletePlaylist(playlist.id);
+                          handleDeletePlaylist(playlist.id);
                         }}
                         className="opacity-0 group-hover:opacity-100 p-2 hover:bg-red-500/20 rounded-lg transition-all"
                       >
@@ -375,7 +589,7 @@ export const MyPlaylist = () => {
             </div>
 
             {/* Selected Playlist Songs */}
-            {selectedPlaylist && selectedPlaylist.songs.length > 0 && (
+            {selectedPlaylist && selectedPlaylistSongs.length > 0 && (
               <div className="mb-8">
                 <h2 
                   className="text-2xl font-bold text-[#FFE4C4] mb-4"
@@ -384,9 +598,9 @@ export const MyPlaylist = () => {
                   {selectedPlaylist.name}
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {selectedPlaylist.songs.map((song, index) => {
-                    const isCurrentSong = currentSong?.id === song.id;
-                    const gradient = getGradientForSong(song.title);
+                  {selectedPlaylistSongs.map((song: any, index: number) => {
+                    const isCurrentSong = currentSong?.src === song.src;
+                    const gradient = getGradientForSong(song.title || '');
 
                     return (
                       <div
@@ -396,13 +610,13 @@ export const MyPlaylist = () => {
                       >
                         <div className="relative p-4 rounded-2xl backdrop-blur-xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] hover:border-[#FFE4C4]/40 transition-all cursor-pointer">
                           <button
-                            onClick={() => removeSongFromPlaylist(song.id)}
+                            onClick={() => handleRemoveSongFromPlaylist(song.id)}
                             className="absolute -top-2 -right-2 z-10 p-1.5 bg-red-500/80 hover:bg-red-500 rounded-full opacity-0 group-hover:opacity-100 transition-all"
                           >
                             <X className="h-3 w-3 text-white" />
                           </button>
                           
-                          <div onClick={() => handleCardClick(song)} className="relative aspect-square mb-4 rounded-xl overflow-hidden">
+                          <div onClick={() => handleCardClickForPlaylistSong(song)} className="relative aspect-square mb-4 rounded-xl overflow-hidden">
                             {song.albumArt ? (
                               <img src={song.albumArt} alt={song.title} className="w-full h-full object-cover" />
                             ) : (
@@ -466,7 +680,7 @@ export const MyPlaylist = () => {
                       }`}>
                         {selectedPlaylist && (
                           <button
-                            onClick={() => addSongToPlaylist(song)}
+                            onClick={() => handleAddSongToPlaylist(song)}
                             className="absolute -top-2 -right-2 z-10 p-1.5 bg-[#FFE4C4]/80 hover:bg-[#FFE4C4] rounded-full opacity-0 group-hover:opacity-100 transition-all shadow-[0_0_15px_rgba(255,228,196,0.5)]"
                           >
                             <Plus className="h-3 w-3 text-black" />
@@ -528,7 +742,7 @@ export const MyPlaylist = () => {
               type="text"
               value={newPlaylistName}
               onChange={(e) => setNewPlaylistName(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && createPlaylist()}
+              onKeyPress={(e) => e.key === 'Enter' && handleCreatePlaylist()}
               placeholder={t.enterPlaylistName || 'Enter playlist name...'}
               className="w-full px-4 py-3 bg-white/5 border border-[#FFE4C4]/20 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-[#FFE4C4]/40 mb-4"
               autoFocus
@@ -544,7 +758,7 @@ export const MyPlaylist = () => {
                 {t.cancel || 'Cancel'}
               </button>
               <button
-                onClick={createPlaylist}
+                onClick={handleCreatePlaylist}
                 className="flex-1 px-4 py-2 bg-[#FFE4C4] hover:bg-[#FFE4C4]/90 text-black font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(255,228,196,0.4)]"
               >
                 {t.create || 'Create'}

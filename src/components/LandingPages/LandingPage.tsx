@@ -1,19 +1,22 @@
 import React from 'react';
 import './LandingPage.css';
 import Visualizer from '../Visualizer/Visualizer';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 
 // video path - video file name
-const CONCERT_VIDEO_PATH = '/videos/background.mp4'; 
+const CONCERT_VIDEO_PATH = '/videos/background.mp4';
 // -----------------------------
 
 interface LandingPageProps {
   onGetStartedClick: () => void;
 }
 
-const LandingPage: React.FC<LandingPageProps> = ({ 
-  onGetStartedClick 
+const LandingPage: React.FC<LandingPageProps> = ({
+  onGetStartedClick
 }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="landing-container">
       {/* 1. Background Video Element */}
@@ -22,7 +25,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
         <source src={CONCERT_VIDEO_PATH} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
-      
+
       <div className="overlay"></div>
 
       {/* 3. Animated Visualizer */}
@@ -31,19 +34,19 @@ const LandingPage: React.FC<LandingPageProps> = ({
       {/* 4. Main Content / Hero Area */}
       <div className="content-box">
         <h1 className="logo-title">TuneOra</h1>
-        
+
         <p className="welcome-message">
-          “A melody for every language, a vibe for every soul.”
+          {t.tagline}
           <br />
-          Welcome to TuneOra — where tunes connect hearts
+          {t.welcomeMessage}
         </p>
 
         {/* Primary Call to Action */}
-        <button 
-          className="btn primary-btn" 
+        <button
+          className="btn primary-btn"
           onClick={onGetStartedClick}
         >
-          Get Started
+          {t.getStarted}
         </button>
       </div>
     </div>

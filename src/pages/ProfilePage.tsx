@@ -4,10 +4,12 @@ import { useAuth } from '../contexts/AuthContext';
 import { auth as firebaseAuth } from '../firebase';
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { Music } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ProfilePage: React.FC = () => {
   const { user, loading, signOut } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [message, setMessage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -32,7 +34,7 @@ const ProfilePage: React.FC = () => {
       navigate('/');
     } catch (err) {
       console.error('Logout failed', err);
-      setMessage('Logout failed. Try again.');
+      setMessage(t.failedToChangePassword || 'Logout failed. Try again.');
     } finally {
       setIsProcessing(false);
     }
@@ -49,22 +51,22 @@ const ProfilePage: React.FC = () => {
     setMessage(null);
 
     if (!firebaseAuth || !firebaseAuth.currentUser) {
-      setMessage('Firebase not configured or no authenticated user.');
+      setMessage(t.noEmailAvailable || 'Firebase not configured or no authenticated user.');
       return;
     }
 
     if (!oldPassword || !newPassword || !confirmPassword) {
-      setMessage('Please fill all password fields.');
+      setMessage(t.pleaseFillAllFields || 'Please fill all password fields.');
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      setMessage('New password and confirmation do not match.');
+      setMessage(t.passwordsDoNotMatch || 'New password and confirmation do not match.');
       return;
     }
 
     if (newPassword.length < 6) {
-      setMessage('New password should be at least 6 characters.');
+      setMessage(t.passwordTooShort || 'New password should be at least 6 characters.');
       return;
     }
 
@@ -73,20 +75,20 @@ const ProfilePage: React.FC = () => {
       const user = firebaseAuth.currentUser;
       const emailForCred = user.email;
       if (!emailForCred) {
-        throw new Error('No email available for current user.');
+        throw new Error(t.noEmailAvailable || 'No email available for current user.');
       }
 
       const credential = EmailAuthProvider.credential(emailForCred, oldPassword);
       await reauthenticateWithCredential(user, credential);
       await updatePassword(user, newPassword);
 
-      setMessage('Password changed successfully.');
+      setMessage(t.passwordChangedSuccessfully || 'Password changed successfully.');
       setOldPassword('');
       setNewPassword('');
       setConfirmPassword('');
     } catch (err) {
       console.error('Change password failed', err);
-      setMessage((err as Error).message || 'Failed to change password.');
+      setMessage((err as Error).message || (t.failedToChangePassword || 'Failed to change password.'));
     } finally {
       setIsProcessing(false);
     }
@@ -104,7 +106,7 @@ const ProfilePage: React.FC = () => {
           <div className="animate-in fade-in slide-in-from-top-4 duration-700">
             <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#FFE4C4] via-white to-[#FFE4C4] bg-clip-text text-transparent mb-3"
                 style={{ textShadow: '0 0 10px rgba(255, 228, 196, 0.4), 0 0 20px rgba(255, 228, 196, 0.2)' }}>
-              Loading profile...
+              {t.loadingProfile || 'Loading profile...'}
             </h2>
           </div>
         </div>
@@ -140,7 +142,7 @@ const ProfilePage: React.FC = () => {
         <div className="w-full max-w-lg group animate-in fade-in zoom-in duration-500 rounded-2xl backdrop-blur-xl bg-white/[0.03] border border-white/10 shadow-[0_8px_32px_rgba(255,228,196,0.18)] px-8 py-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-[#FFE4C4] via-white to-[#FFE4C4] bg-clip-text text-transparent text-center"
               style={{ textShadow: '0 0 10px rgba(255, 228, 196, 0.4), 0 0 20px rgba(255, 228, 196, 0.2)' }}>
-            My Profile
+            {t.profileTitle || 'My Profile'}
           </h2>
           <div className="mb-6 flex flex-col items-center">
             <div className="mb-3 flex items-center justify-center">
@@ -148,13 +150,13 @@ const ProfilePage: React.FC = () => {
             </div>
             <div className="w-full flex flex-col items-center">
               <strong className="text-lg font-semibold text-white/85 mb-1" style={{ textShadow: '0 0 7px #FFE4C488' }}>
-                Full name
+                {t.fullName || 'Full name'}
               </strong>
               <div className="text-base text-white/80">{fullName || '—'}</div>
             </div>
             <div className="w-full flex flex-col items-center mt-6">
               <strong className="text-lg font-semibold text-white/85 mb-1" style={{ textShadow: '0 0 7px #FFE4C488' }}>
-                Email
+                {t.email || 'Email'}
               </strong>
               <div className="text-base text-white/80">{email || '—'}</div>
             </div>
@@ -173,7 +175,7 @@ const ProfilePage: React.FC = () => {
                     hover:brightness-110
                   `}
                 >
-                  Reset password
+                  {t.resetPassword || 'Reset password'}
                 </button>
 
                 <button
@@ -186,14 +188,14 @@ const ProfilePage: React.FC = () => {
                     disabled:opacity-60 disabled:cursor-not-allowed
                   `}
                 >
-                  Logout
+                  {t.logoutConfirm || 'Logout'}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleChangePassword} className="w-full flex flex-col items-center gap-3">
               <input
                 type="password"
-                placeholder="Previous password"
+                placeholder={t.previousPassword || 'Previous password'}
                 value={oldPassword}
                 onChange={(e) => setOldPassword(e.target.value)}
                 className="w-3/4 px-4 py-2 rounded-md bg-white/5 border border-white/10 text-white/90"
@@ -201,7 +203,7 @@ const ProfilePage: React.FC = () => {
               />
               <input
                 type="password"
-                placeholder="New password"
+                placeholder={t.newPassword || 'New password'}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className="w-3/4 px-4 py-2 rounded-md bg-white/5 border border-white/10 text-white/90"
@@ -209,7 +211,7 @@ const ProfilePage: React.FC = () => {
               />
               <input
                 type="password"
-                placeholder="Confirm new password"
+                placeholder={t.confirmPassword || 'Confirm new password'}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 className="w-3/4 px-4 py-2 rounded-md bg-white/5 border border-white/10 text-white/90"
@@ -226,7 +228,7 @@ const ProfilePage: React.FC = () => {
                     disabled:opacity-60 disabled:cursor-not-allowed
                   `}
                 >
-                  {isProcessing ? 'Processing...' : 'Change password'}
+                  {isProcessing ? (t.processing || 'Processing...') : (t.changePassword || 'Change password')}
                 </button>
 
                 <button
@@ -240,14 +242,14 @@ const ProfilePage: React.FC = () => {
                       disabled:opacity-60 disabled:cursor-not-allowed
                     `}
                   >
-                    Cancel
+                    {t.cancel || 'Cancel'}
                   </button>
                 </div>
               </form>
             )}
           </div>
           {message && (
-            <div className={`mt-6 text-center text-base font-semibold ${message.includes('sent') ? 'text-[#38b000]' : 'text-[#ff4f68]'}`}>
+            <div className={`mt-6 text-center text-base font-semibold ${message.includes('successfully') ? 'text-[#38b000]' : 'text-[#ff4f68]'}`}>
               {message}
             </div>
           )}

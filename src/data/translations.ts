@@ -43,6 +43,29 @@ export interface Dictionary {
   selectPlaylistFirst: string;
   alreadyInPlaylist: string;
   created: string;
+  // Profile page translations
+  myProfile: string;
+  profileTitle: string;
+  fullName: string;
+  email: string;
+  resetPassword: string;
+  previousPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+  changePassword: string;
+  processing: string;
+  passwordChangedSuccessfully: string;
+  failedToChangePassword: string;
+  noEmailAvailable: string;
+  pleaseFillAllFields: string;
+  passwordsDoNotMatch: string;
+  passwordTooShort: string;
+  logoutConfirm: string;
+  loadingProfile: string;
+  // Landing page translations
+  tagline: string;
+  welcomeMessage: string;
+  getStarted: string;
 }
 
 export const DICTIONARY: Record<Language, Dictionary> = {
@@ -89,6 +112,29 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'Please select a playlist first',
     alreadyInPlaylist: 'Song already in playlist',
     created: 'created',
+    // Profile page translations
+    myProfile: 'My Profile',
+    profileTitle: 'My Profile',
+    fullName: 'Full name',
+    email: 'Email',
+    resetPassword: 'Reset password',
+    previousPassword: 'Previous password',
+    newPassword: 'New password',
+    confirmPassword: 'Confirm new password',
+    changePassword: 'Change password',
+    processing: 'Processing...',
+    passwordChangedSuccessfully: 'Password changed successfully.',
+    failedToChangePassword: 'Failed to change password.',
+    noEmailAvailable: 'No email available for current user.',
+    pleaseFillAllFields: 'Please fill all password fields.',
+    passwordsDoNotMatch: 'New password and confirmation do not match.',
+    passwordTooShort: 'New password should be at least 6 characters.',
+    logoutConfirm: 'Logout',
+    loadingProfile: 'Loading profile...',
+    // Landing page translations
+    tagline: '"A melody for every language, a vibe for every soul."',
+    welcomeMessage: 'Welcome to TuneOra — where tunes connect hearts',
+    getStarted: 'Get Started',
   },
   te: {
     dashboard: 'డాష్‌బోర్డ్',
@@ -133,6 +179,29 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'దయచేసి ముందుగా ప్లేలిస్ట్‌ని ఎంచుకోండి',
     alreadyInPlaylist: 'పాట ఇప్పటికే ప్లేలిస్ట్‌లో ఉంది',
     created: 'సృష్టించబడింది',
+    // Profile page translations
+    myProfile: 'నా ప్రొఫైల్',
+    profileTitle: 'నా ప్రొఫైల్',
+    fullName: 'పూర్తి పేరు',
+    email: 'ఇమెయిల్',
+    resetPassword: 'పాస్‌వర్డ్ మార్చండి',
+    previousPassword: 'మునుపటి పాస్‌వర్డ్',
+    newPassword: 'కొత్త పాస్‌వర్డ్',
+    confirmPassword: 'కొత్త పాస్‌వర్డ్ నిర్ధారించండి',
+    changePassword: 'పాస్‌వర్డ్ మార్చండి',
+    processing: 'ప్రాసెస్ అవుతోంది...',
+    passwordChangedSuccessfully: 'పాస్‌వర్డ్ విజయవంతంగా మార్చబడింది.',
+    failedToChangePassword: 'పాస్‌వర్డ్ మార్చడంలో విఫలమైంది.',
+    noEmailAvailable: 'ప్రస్తుత వినియోగదారుకు ఇమెయిల్ అందుబాటులో లేదు.',
+    pleaseFillAllFields: 'దయచేసి అన్ని పాస్‌వర్డ్ ఫీల్డ్‌లను పూరించండి.',
+    passwordsDoNotMatch: 'కొత్త పాస్‌వర్డ్ మరియు నిర్ధారణ సరిపోలడం లేదు.',
+    passwordTooShort: 'కొత్త పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.',
+    logoutConfirm: 'లాగ్అవుట్',
+    loadingProfile: 'ప్రొఫైల్ లోడ్ అవుతోంది...',
+    // Landing page translations
+    tagline: '"ప్రతి భాషకు ఒక స్వరం, ప్రతి ఆత్మకు ఒక వైబ్."',
+    welcomeMessage: 'ట్యూనోరాకు స్వాగతం — ట్యూన్‌లు హృదయాలను కలుపుతాయి',
+    getStarted: 'ప్రారంభించండి',
   },
   hi: {
     dashboard: 'डैशबोर्ड',
@@ -177,6 +246,29 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'कृपया पहले प्लेलिस्ट चुनें',
     alreadyInPlaylist: 'गाना पहले से ही प्लेलिस्ट में है',
     created: 'बना दिया गया',
+    // Profile page translations
+    myProfile: 'मेरी प्रोफ़ाइल',
+    profileTitle: 'मेरी प्रोफ़ाइल',
+    fullName: 'पूरा नाम',
+    email: 'ईमेल',
+    resetPassword: 'पासवर्ड रीसेट करें',
+    previousPassword: 'पिछला पासवर्ड',
+    newPassword: 'नया पासवर्ड',
+    confirmPassword: 'नए पासवर्ड की पुष्टि करें',
+    changePassword: 'पासवर्ड बदलें',
+    processing: 'प्रोसेस हो रहा है...',
+    passwordChangedSuccessfully: 'पासवर्ड सफलतापूर्वक बदला गया।',
+    failedToChangePassword: 'पासवर्ड बदलने में विफल।',
+    noEmailAvailable: 'वर्तमान उपयोगकर्ता के लिए कोई ईमेल उपलब्ध नहीं है।',
+    pleaseFillAllFields: 'कृपया सभी पासवर्ड फ़ील्ड भरें।',
+    passwordsDoNotMatch: 'नया पासवर्ड और पुष्टि मेल नहीं खाती।',
+    passwordTooShort: 'नया पासवर्ड कम से कम 6 अक्षर का होना चाहिए।',
+    logoutConfirm: 'लॉगआउट',
+    loadingProfile: 'प्रोफ़ाइल लोड हो रही है...',
+    // Landing page translations
+    tagline: '"हर भाषा के लिए एक धुन, हर आत्मा के लिए एक वाइब।"',
+    welcomeMessage: 'ट्यूनओरा में आपका स्वागत है — जहाँ धुनें दिलों को जोड़ती हैं',
+    getStarted: 'शुरू करें',
   },
   ta: {
     dashboard: 'டாஷ்போர்டு',
@@ -221,6 +313,29 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'Please select a playlist first',
     alreadyInPlaylist: 'Song already in playlist',
     created: 'created',
+    // Profile page translations
+    myProfile: 'என் சுயவிவரம்',
+    profileTitle: 'என் சுயவிவரம்',
+    fullName: 'முழு பெயர்',
+    email: 'மின்னஞ்சல்',
+    resetPassword: 'கடவுச்சொல்லை மீட்டமைக்க',
+    previousPassword: 'முந்தைய கடவுச்சொல்',
+    newPassword: 'புதிய கடவுச்சொல்',
+    confirmPassword: 'புதிய கடவுச்சொல்லை உறுதிப்படுத்து',
+    changePassword: 'கடவுச்சொல்லை மாற்று',
+    processing: 'செயலாக்கப்படுகிறது...',
+    passwordChangedSuccessfully: 'கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது.',
+    failedToChangePassword: 'கடவுச்சொல்லை மாற்றுவதில் தோல்வி.',
+    noEmailAvailable: 'தற்போதைய பயனருக்கு மின்னஞ்சல் கிடைக்கவில்லை.',
+    pleaseFillAllFields: 'அனைத்து கடவுச்சொல் புலங்களையும் நிரப்பவும்.',
+    passwordsDoNotMatch: 'புதிய கடவுச்சொல் மற்றும் உறுதிப்படுத்தல் பொருந்தவில்லை.',
+    passwordTooShort: 'புதிய கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.',
+    logoutConfirm: 'வெளியேறு',
+    loadingProfile: 'சுயவிவரம் ஏற்றப்படுகிறது...',
+    // Landing page translations
+    tagline: '"ஒவ்வொரு மொழிக்கும் ஒரு இசை, ஒவ்வொரு ஆன்மாவுக்கும் ஒரு வைப்."',
+    welcomeMessage: 'டியூனோராவுக்கு வரவேற்கிறோம் — இசைகள் இதயங்களை இணைக்கும் இடம்',
+    getStarted: 'தொடங்கு',
   },
   kn: {
     dashboard: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
@@ -265,6 +380,29 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'Please select a playlist first',
     alreadyInPlaylist: 'Song already in playlist',
     created: 'created',
+    // Profile page translations
+    myProfile: 'ನನ್ನ ಪ್ರೊಫೈಲ್',
+    profileTitle: 'ನನ್ನ ಪ್ರೊಫೈಲ್',
+    fullName: 'ಪೂರ್ಣ ಹೆಸರು',
+    email: 'ಇಮೇಲ್',
+    resetPassword: 'ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ',
+    previousPassword: 'ಹಿಂದಿನ ಪಾಸ್‌ವರ್ಡ್',
+    newPassword: 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್',
+    confirmPassword: 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ',
+    changePassword: 'ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಿ',
+    processing: 'ಸಂಸ್ಕರಿಸಲಾಗುತ್ತಿದೆ...',
+    passwordChangedSuccessfully: 'ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ.',
+    failedToChangePassword: 'ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸುವಲ್ಲಿ ವಿಫಲವಾಗಿದೆ.',
+    noEmailAvailable: 'ಪ್ರಸ್ತುತ ಬಳಕೆದಾರರಿಗೆ ಇಮೇಲ್ ಲಭ್ಯವಿಲ್ಲ.',
+    pleaseFillAllFields: 'ದಯವಿಟ್ಟು ಎಲ್ಲಾ ಪಾಸ್‌ವರ್ಡ್ ಕ್ಷೇತ್ರಗಳನ್ನು ತುಂಬಿಸಿ.',
+    passwordsDoNotMatch: 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ದೃಢೀಕರಣ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ.',
+    passwordTooShort: 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು.',
+    logoutConfirm: 'ಲಾಗೌಟ್',
+    loadingProfile: 'ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+    // Landing page translations
+    tagline: '"ಪ್ರತಿ ಭಾಷೆಗೆ ಒಂದು ಸ್ವರ, ಪ್ರತಿ ಆತ್ಮಕ್ಕೆ ಒಂದು ವೈಬ್."',
+    welcomeMessage: 'ಟ್ಯೂನೋರಾಗೆ ಸ್ವಾಗತ — ಟ್ಯೂನ್‌ಗಳು ಹೃದಯಗಳನ್ನು ಸಂಪರ್ಕಿಸುತ್ತವೆ',
+    getStarted: 'ಪ್ರಾರಂಭಿಸಿ',
   },
   fr: {
     dashboard: 'Tableau de bord',
@@ -309,6 +447,29 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'Please select a playlist first',
     alreadyInPlaylist: 'Song already in playlist',
     created: 'created',
+    // Profile page translations
+    myProfile: 'Mon Profil',
+    profileTitle: 'Mon Profil',
+    fullName: 'Nom complet',
+    email: 'Email',
+    resetPassword: 'Réinitialiser le mot de passe',
+    previousPassword: 'Mot de passe précédent',
+    newPassword: 'Nouveau mot de passe',
+    confirmPassword: 'Confirmer le nouveau mot de passe',
+    changePassword: 'Changer le mot de passe',
+    processing: 'Traitement...',
+    passwordChangedSuccessfully: 'Mot de passe changé avec succès.',
+    failedToChangePassword: 'Échec du changement de mot de passe.',
+    noEmailAvailable: 'Aucun email disponible pour l\'utilisateur actuel.',
+    pleaseFillAllFields: 'Veuillez remplir tous les champs de mot de passe.',
+    passwordsDoNotMatch: 'Le nouveau mot de passe et la confirmation ne correspondent pas.',
+    passwordTooShort: 'Le nouveau mot de passe doit contenir au moins 6 caractères.',
+    logoutConfirm: 'Déconnexion',
+    loadingProfile: 'Chargement du profil...',
+    // Landing page translations
+    tagline: '"Une mélodie pour chaque langue, une vibe pour chaque âme."',
+    welcomeMessage: 'Bienvenue sur TuneOra — où les mélodies connectent les cœurs',
+    getStarted: 'Commencer',
   },
   es: {
     dashboard: 'Panel de Control',
@@ -353,6 +514,29 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'Please select a playlist first',
     alreadyInPlaylist: 'Song already in playlist',
     created: 'created',
+    // Profile page translations
+    myProfile: 'Mi Perfil',
+    profileTitle: 'Mi Perfil',
+    fullName: 'Nombre completo',
+    email: 'Correo electrónico',
+    resetPassword: 'Restablecer contraseña',
+    previousPassword: 'Contraseña anterior',
+    newPassword: 'Nueva contraseña',
+    confirmPassword: 'Confirmar nueva contraseña',
+    changePassword: 'Cambiar contraseña',
+    processing: 'Procesando...',
+    passwordChangedSuccessfully: 'Contraseña cambiada exitosamente.',
+    failedToChangePassword: 'Error al cambiar la contraseña.',
+    noEmailAvailable: 'No hay correo electrónico disponible para el usuario actual.',
+    pleaseFillAllFields: 'Por favor, complete todos los campos de contraseña.',
+    passwordsDoNotMatch: 'La nueva contraseña y la confirmación no coinciden.',
+    passwordTooShort: 'La nueva contraseña debe tener al menos 6 caracteres.',
+    logoutConfirm: 'Cerrar sesión',
+    loadingProfile: 'Cargando perfil...',
+    // Landing page translations
+    tagline: '"Una melodía para cada idioma, un vibe para cada alma."',
+    welcomeMessage: 'Bienvenido a TuneOra — donde las melodías conectan corazones',
+    getStarted: 'Comenzar',
   },
   de: {
     dashboard: 'Dashboard',
@@ -397,5 +581,28 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     selectPlaylistFirst: 'Please select a playlist first',
     alreadyInPlaylist: 'Song already in playlist',
     created: 'created',
+    // Profile page translations
+    myProfile: 'Mein Profil',
+    profileTitle: 'Mein Profil',
+    fullName: 'Vollständiger Name',
+    email: 'E-Mail',
+    resetPassword: 'Passwort zurücksetzen',
+    previousPassword: 'Vorheriges Passwort',
+    newPassword: 'Neues Passwort',
+    confirmPassword: 'Neues Passwort bestätigen',
+    changePassword: 'Passwort ändern',
+    processing: 'Verarbeitung...',
+    passwordChangedSuccessfully: 'Passwort erfolgreich geändert.',
+    failedToChangePassword: 'Passwortänderung fehlgeschlagen.',
+    noEmailAvailable: 'Keine E-Mail für den aktuellen Benutzer verfügbar.',
+    pleaseFillAllFields: 'Bitte füllen Sie alle Passwortfelder aus.',
+    passwordsDoNotMatch: 'Neues Passwort und Bestätigung stimmen nicht überein.',
+    passwordTooShort: 'Das neue Passwort muss mindestens 6 Zeichen lang sein.',
+    logoutConfirm: 'Abmelden',
+    loadingProfile: 'Profil wird geladen...',
+    // Landing page translations
+    tagline: '"Eine Melodie für jede Sprache, ein Vibe für jede Seele."',
+    welcomeMessage: 'Willkommen bei TuneOra — wo Melodien Herzen verbinden',
+    getStarted: 'Loslegen',
   },
 };

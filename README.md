@@ -52,6 +52,54 @@ Before running the app, make sure you have Firebase configured:
    - Authentication (Email/Password, Google, etc.)
    - Firestore Database
    - Cloud Storage (optional, for images or audio files)
+5. In the rules tab include the following:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- USERS COLLECTION ---
+    // Each user can read & write only their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // --- PLAYLISTS COLLECTION ---
+    // Each user can only create, read, update, and delete their own playlists
+    match /playlists/{playlistId} {
+      // Create: when adding a new playlist, check userId from request.resource
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.userId;
+
+      // Read / Update / Delete: when document already exists, check stored userId
+      allow read, update, delete: if request.auth != null
+                                  && request.auth.uid == resource.data.userId;
+    }
+
+    // --- SONGS COLLECTION ---
+    // Authenticated users can add songs; all users can read songs
+    match /songs/{songId} {
+      // Allow all users (even without login) to view songs
+      allow read: if true;
+
+      // Allow only authenticated users to create or modify songs
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // --- PUBLIC COLLECTION ---
+    // Public data can be read by logged-in users
+    match /public/{document=**} {
+      allow read: if request.auth != null;
+    }
+
+    // --- DEFAULT DENY ---
+    // Everything else is denied unless explicitly allowed above
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+save and publish the rules
 
 Install Firebase SDK locally:
 npm install firebase

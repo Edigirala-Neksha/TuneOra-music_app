@@ -51,8 +51,6 @@ if (hasConfig) {
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
-        // Optional: enable debug logging only when configured and desired
-        // console.debug('Firebase initialized');
     } catch (err) {
         console.error('Failed to initialize Firebase app:', err);
         app = null;
@@ -63,7 +61,6 @@ if (hasConfig) {
     console.warn('Firebase config not found. Firebase services will be disabled until configuration is provided.');
 }
 
-// Exports: make auth and db available but possibly null so callers must handle missing config.
 export { auth, db };
 
 export const ensureConfigured = () => {
